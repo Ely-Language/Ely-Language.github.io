@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#09090a">
     <title data-i18n-title="meta.home.title">Ely — язык, где вы выбираете, как писать</title>
-    <meta name="description" content="Ely — гибридно типизированный язык программирования на фреймворке ElySquare: компиляция в C++, сборщик мусора, изолированные потоки EMSTC и стандартная библиотека libely.">
+    <meta name="description" content="Ely — гибридно типизированный язык программирования на фреймворке ElySquare: компиляция в C++, сборщик мусора, классы, enum и стандартная библиотека libely.">
     <link rel="icon" type="image/png" href="Ely.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -73,8 +73,9 @@
             <div class="hero-scrim" aria-hidden="true"></div>
             <div class="container hero-inner">
                 <h1 id="hero-title">Ely<span class="dot">.</span></h1>
+                <h3 class="hero-transcription" data-i18n="home.hero.transcription">[Й' Э Л' И]</h3>
                 <p class="hero-tagline" data-i18n="home.hero.tagline">Вы выбираете, как вам писать</p>
-                <p class="hero-desc" data-i18n="home.hero.desc">Статика, any и изолированные потоки в одном языке. Компилирует в C++ и работает на собственном фреймворке ElySquare.</p>
+                <p class="hero-desc" data-i18n="home.hero.desc">Статика, any и классы в одном языке. Компилирует в C++ и работает на собственном фреймворке ElySquare.</p>
                 <div class="hero-actions">
                     <a class="btn btn-primary" href="docs.html">
                         <span data-i18n="home.hero.cta">Начать работу</span>
@@ -88,7 +89,7 @@
             <div class="container">
                 <div class="section-head">
                     <h2 id="voices-title" data-i18n="home.voices.title">Один язык — три режима</h2>
-                    <p data-i18n="home.voices.lede">Программа пишется на статике для скорости, на any для гибкости или на изолированных потоках EMSTC. Режимы сочетаются в одном проекте.</p>
+                    <p data-i18n="home.voices.lede">Программа пишется на статике для скорости, на any для гибкости или на классах. Режимы сочетаются в одном проекте.</p>
                 </div>
 
                 <div class="stage">
@@ -96,7 +97,7 @@
                         <div class="segmented" role="tablist" aria-label="Режимы языка">
                             <button type="button" role="tab" id="tab-static" aria-selected="true" aria-controls="panel-static" data-voice-tab="static" data-i18n="home.voices.tab.static">Статика</button>
                             <button type="button" role="tab" id="tab-any" aria-selected="false" aria-controls="panel-any" tabindex="-1" data-voice-tab="any" data-i18n="home.voices.tab.any">Динамика</button>
-                            <button type="button" role="tab" id="tab-emstc" aria-selected="false" aria-controls="panel-emstc" tabindex="-1" data-voice-tab="emstc" data-i18n="home.voices.tab.emstc">Потоки</button>
+                            <button type="button" role="tab" id="tab-oop" aria-selected="false" aria-controls="panel-oop" tabindex="-1" data-voice-tab="oop" data-i18n="home.voices.tab.oop">Классы</button>
                         </div>
 
                         <div class="stage-panel is-active" id="panel-static" role="tabpanel" aria-labelledby="tab-static" data-voice-panel="static">
@@ -117,13 +118,13 @@
                                 <li data-i18n="home.voices.any.point.3">any можно передавать как обычное значение</li>
                             </ul>
                         </div>
-                        <div class="stage-panel" id="panel-emstc" role="tabpanel" aria-labelledby="tab-emstc" data-voice-panel="emstc" hidden>
-                            <h3 data-i18n="home.voices.emstc.title">EMSTC — потоки, которые не делят память</h3>
-                            <p data-i18n="home.voices.emstc.desc">Ely MicroServer Threading Conception: кооперативные потоки на пуле воркеров. У каждого потока свой GC, свои строки и свой стек; общаются они только сообщениями, без общих данных.</p>
+                        <div class="stage-panel" id="panel-oop" role="tabpanel" aria-labelledby="tab-oop" data-voice-panel="oop" hidden>
+                            <h3 data-i18n="home.voices.oop.title">Классы и F3OPL</h3>
+                            <p data-i18n="home.voices.oop.desc">Классы описываются полями wait и unwait: конструктор собирается из них автоматически. fieldop перегружает операторы, а enum и вложенные классы поддерживаются в 27.1.</p>
                             <ul class="stage-points">
-                                <li data-i18n="home.voices.emstc.point.1">Планирование на пуле воркеров, переключение через Boost.Context</li>
-                                <li data-i18n="home.voices.emstc.point.2">Поток владеет своей памятью: строки и объекты не пересекают границу</li>
-                                <li data-i18n="home.voices.emstc.point.3">Сообщения — значения заданного размера, вызов через call()</li>
+                                <li data-i18n="home.voices.oop.point.1">wait и unwait — поля-параметры конструктора</li>
+                                <li data-i18n="home.voices.oop.point.2">fieldop — перегрузка операторов для класса</li>
+                                <li data-i18n="home.voices.oop.point.3">enum и вложенные классы</li>
                             </ul>
                         </div>
                     </div>
@@ -163,27 +164,29 @@ console.<span class="tok-fn">print</span>(value.<span class="tok-fn">length</spa
 };
 console.<span class="tok-fn">print</span>(ages.barsik);</code></pre>
                         </div>
-                        <div class="code-surface" data-code-panel="emstc" hidden>
+                        <div class="code-surface" data-code-panel="oop" hidden>
                             <div class="code-bar">
-                                <span class="code-bar-title"><strong>threads.ely</strong> EMSTC</span>
+                                <span class="code-bar-title"><strong>main.ely</strong> classes</span>
                                 <button class="copy-btn" type="button"><span data-copy-label data-i18n="common.copy">Копировать</span></button>
                             </div>
-<pre tabindex="0"><code><span class="tok-com">// у каждого потока свой GC и своя память</span>
-<span class="tok-kw">worker</span> Accumulator {
-    <span class="tok-kw">private</span> <span class="tok-type">int</span> total = <span class="tok-num">0</span>;
+<pre tabindex="0"><code><span class="tok-kw">using</span> libely;
 
-    <span class="tok-kw">public</span> <span class="tok-kw">void</span> <span class="tok-kw">func</span> <span class="tok-fn">add</span>(<span class="tok-type">int</span> n) {
-        this.total = this.total + n;
-    }
-    <span class="tok-kw">public</span> <span class="tok-type">int</span> <span class="tok-kw">func</span> <span class="tok-fn">value</span>() {
-        <span class="tok-kw">return</span> this.total;
+<span class="tok-kw">enum</span> Color { Red; Green; Blue = <span class="tok-num">3</span>; }
+
+<span class="tok-kw">class</span> <span class="tok-type">Meter</span> {
+    <span class="tok-kw">wait</span> <span class="tok-kw">public</span> <span class="tok-type">int</span> value;
+
+    <span class="tok-kw">public</span> <span class="tok-type">int</span> <span class="tok-kw">func</span> <span class="tok-fn">doubled</span>() {
+        <span class="tok-kw">return</span> this.value * <span class="tok-num">2</span>;
     }
 }
 
-Accumulator acc = <span class="tok-kw">worker</span> Accumulator();
-acc.<span class="tok-fn">add</span>(<span class="tok-num">10</span>);
-acc.<span class="tok-fn">add</span>(<span class="tok-num">20</span>);
-console.<span class="tok-fn">print</span>(acc.<span class="tok-fn">value</span>());</code></pre>
+<span class="tok-type">int</span> <span class="tok-kw">func</span> <span class="tok-fn">main</span>() {
+    <span class="tok-type">Meter</span> m = <span class="tok-kw">new</span> <span class="tok-type">Meter</span>(<span class="tok-num">21</span>);
+    <span class="tok-type">Color</span> c = Color.Blue;
+    console.<span class="tok-fn">print</span>(m.<span class="tok-fn">doubled</span>());
+    <span class="tok-kw">return</span> <span class="tok-num">0</span>;
+}</code></pre>
                         </div>
                     </div>
                 </div>
@@ -202,8 +205,8 @@ console.<span class="tok-fn">print</span>(acc.<span class="tok-fn">value</span>(
                         <p data-i18n="home.features.typing.desc">Статика и any в одном языке. Статические типы объявлены в ElySquare, динамические — ответственные значения с тегом типа.</p>
                     </li>
                     <li>
-                        <h3 data-i18n="home.features.emstc.title">Потоки EMSTC</h3>
-                        <p data-i18n="home.features.emstc.desc">Кооперативные изолированные потоки на пуле воркеров. Свой GC и строки у каждого, общение только сообщениями.</p>
+                        <h3 data-i18n="home.features.enums.title">Enum, лямбды, вложенные классы</h3>
+                        <p data-i18n="home.features.enums.desc">В 27.1 появились перечисления, JS-подобные лямбда-функции и классы внутри классов.</p>
                     </li>
                     <li>
                         <h3 data-i18n="home.features.gc.title">Сборщик мусора</h3>

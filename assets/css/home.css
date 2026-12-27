@@ -50,6 +50,16 @@
 
 .hero h1 .dot { color: var(--signal); }
 
+.hero-transcription {
+    font-family: var(--font-mono);
+    font-size: clamp(0.95rem, 1.6vw, 1.35rem);
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    line-height: 1.2;
+    color: var(--signal);
+    margin-bottom: clamp(0.9rem, 2vh, 1.5rem);
+}
+
 .hero-tagline {
     font-size: clamp(1.5rem, 3.4vw, 2.75rem);
     font-weight: 700;

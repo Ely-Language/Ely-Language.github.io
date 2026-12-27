@@ -1,4 +1,4 @@
-// docs.js – загрузка документации и применение Shiki
+﻿// docs.js – загрузка документации и применение Shiki
 // Mechanics are unchanged from the original; only paths adapted to assets/js.
 import { initShiki, highlightCodeBlocks } from './docs-highlight.js';
 
@@ -36,11 +36,10 @@ import { initShiki, highlightCodeBlocks } from './docs-highlight.js';
 
     function setupMarked() {
         if (typeof marked === 'undefined') return;
+        // marked v12: only current options (headerIds/mangle were removed upstream)
         marked.setOptions({
             gfm: true,
-            breaks: false,
-            headerIds: true,
-            mangle: false
+            breaks: false
         });
     }
 
@@ -218,17 +217,32 @@ import { initShiki, highlightCodeBlocks } from './docs-highlight.js';
         if (navNextBtn) navNextBtn.addEventListener('click', () => { if (currentPageIndex < flatPages.length - 1) goToPage(currentPageIndex + 1); });
     }
 
-    window.addEventListener('languageChanged', () => window.location.reload());
-    window.addEventListener('DOMContentLoaded', async () => {
+    function start() {
         setupBurgerMenu();
-        // Highlighting is an enhancement: if the Shiki CDN is unreachable the
-        // documentation must still load (plains blocks, no color).
+        // Highlighting is an enhancement: if Shiki is unreachable the
+        // documentation must still load (plain code blocks, no colors).
         try {
-            await initShiki();
+            awaitShiki();
         } catch (error) {
             console.warn('[docs] Shiki unavailable, continuing without highlighting:', error);
         }
-        await initDocs();
-        setupNavButtons();
-    });
+        initDocs().then(setupNavButtons).catch((error) => {
+            console.error('[docs] failed to initialise:', error);
+        });
+    }
+
+    function awaitShiki() {
+        // Do not block markdown rendering on the highlighter. It is a separate
+        // module import and cannot be listed inside an async function.
+        return initShiki().catch(function (error) {
+            console.warn('[docs] Shiki unavailable:', error);
+        });
+    }
+
+    window.addEventListener('languageChanged', () => window.location.reload());
+    if (document.readyState === 'loading') {
+        window.addEventListener('DOMContentLoaded', start);
+    } else {
+        start();
+    }
 })();
