@@ -1,0 +1,38 @@
+{
+  "updated": "2026-12-25",
+  "machine": "AMD Ryzen 3500U · Radeon Vega Mobile · 8 GB RAM",
+  "suite": "CLBG",
+  "standard": "27.1",
+  "results": [
+    {
+      "id": "binary-trees",
+      "input": "N = 14",
+      "timeMs": 1221,
+      "estimated": false
+    },
+    {
+      "id": "fannkuch-redux",
+      "input": "N = 10",
+      "timeMs": 415,
+      "estimated": false
+    },
+    {
+      "id": "spectral-norm",
+      "input": "N = 8000",
+      "timeMs": 1760,
+      "estimated": true
+    },
+    {
+      "id": "mandelbrot",
+      "input": "N = 1000",
+      "timeMs": 158,
+      "estimated": false
+    },
+    {
+      "id": "nbody",
+      "input": "100 000 steps",
+      "timeMs": 79,
+      "estimated": false
+    }
+  ]
+}

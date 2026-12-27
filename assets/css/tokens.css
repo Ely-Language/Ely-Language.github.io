@@ -1,0 +1,76 @@
+/* ==========================================================================
+   Ely — design tokens
+   Visual direction: "printed manual meets graph paper".
+   Ink-black ground, warm paper-bright type, one deliberate signal yellow
+   sampled from the logo artwork, a cool marsh-tone secondary for dynamic code.
+   ========================================================================== */
+
+:root {
+    /* Color ------------------------------------------------------------ */
+    --ink-950: #09090a;
+    --ink-900: #0e0e10;
+    --ink-850: #131316;
+    --ink-800: #18181c;
+    --ink-750: #1e1e24;
+    --ink-700: #26262e;
+    --ink-600: #34343f;
+    --line: #2a2a33;
+    --line-soft: #1e1e25;
+
+    --paper: #f4f1e8;
+    --paper-dim: #d8d4c7;
+    --muted: #9a978c;
+    --muted-2: #7c7970;
+
+    --signal: #ffbe0b;
+    --signal-strong: #ffc93c;
+    --signal-ink: #141004;
+    --signal-soft: rgba(255, 190, 11, 0.12);
+    --signal-line: rgba(255, 190, 11, 0.34);
+
+    --cool: #6fd3c7;
+    --cool-soft: rgba(111, 211, 199, 0.12);
+    --cool-line: rgba(111, 211, 199, 0.32);
+
+    --danger: #ff6b5e;
+    --ok: #7bd88f;
+
+    /* Type ------------------------------------------------------------- */
+    --font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', 'Cascadia Code', 'SFMono-Regular', Consolas, monospace;
+
+    --text-sm: 0.875rem;
+    --text-body: 1rem;
+    --text-sub: 1.5rem;
+
+    /* Space / shape ---------------------------------------------------- */
+    --gutter: clamp(1rem, 4vw, 2.5rem);
+    --maxw: 1180px;
+    --radius-sm: 10em;
+    --radius-md: 12px;
+    --radius-lg: 20px;
+
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --dur: 180ms;
+
+    /* Code theme (shared by home + docs) ------------------------------- */
+    --code-bg: #101014;
+    --code-bar: #17171c;
+    --code-line: #24242c;
+    --code-fg: #e6e2d6;
+    --code-kw: #ffbe0b;
+    --code-fn: #f4f1e8;
+    --code-str: #9fdc8a;
+    --code-num: #6fd3c7;
+    --code-com: #6d6a62;
+    --code-type: #d7a6ff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        scroll-behavior: auto !important;
+    }
+}

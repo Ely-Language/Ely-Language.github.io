@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ru" data-lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#09090a">
+    <title data-i18n-title="meta.packages.title">Ely — регистрация пакета</title>
+    <meta name="description" content="Регистрация пакета Ely: соберите module.json (ELP), проверьте манифест и отправьте заявку.">
+    <link rel="icon" type="image/png" href="Ely.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/tokens.css">
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/shell.css">
+    <link rel="stylesheet" href="assets/css/pages.css">
+    <script>document.documentElement.classList.add('js');</script>
+</head>
+<body class="packages-page">
+    <a class="skip-link" href="#main">Перейти к содержанию</a>
+
+    <header class="masthead">
+        <div class="container masthead-inner">
+            <a class="brand" href="index.html" aria-label="Ely">
+                <img src="Ely.png" alt="" width="30" height="30">
+            </a>
+            <nav class="site-nav" aria-label="Основная навигация">
+                <a href="index.html" data-i18n="nav.home">Главная</a>
+                <a href="versions.html" data-i18n="nav.versions">Версии</a>
+                <a href="history.html" data-i18n="nav.history">История</a>
+                <a href="docs.html" data-i18n="nav.docs">Документация</a>
+                <a href="packages.html" aria-current="page" data-i18n="nav.packages">Пакеты</a>
+            </nav>
+            <div class="masthead-actions">
+                <button class="lang-switch" type="button" aria-label="Переключить язык" data-i18n-attr="aria-label:nav.switchLang;title:nav.switchLang" title="Переключить язык">
+                    <span class="lang-option" data-lang="en">EN</span>
+                    <span class="lang-divider">/</span>
+                    <span class="lang-option active" data-lang="ru">RU</span>
+                </button>
+                <a class="btn btn-primary btn-sm masthead-cta" href="versions.html" data-i18n="nav.download">Скачать</a>
+                <button class="nav-toggle" type="button" aria-label="Меню" aria-expanded="false" aria-controls="mobileNav" data-nav-open>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="mobile-nav" id="mobileNav" hidden>
+        <div class="mobile-nav-top">
+            <a class="brand" href="index.html">
+                <img src="Ely.png" alt="" width="30" height="30">
+            </a>
+            <button class="mobile-nav-close" type="button" aria-label="Закрыть меню" data-i18n-attr="aria-label:nav.close" data-nav-close>✕</button>
+        </div>
+        <nav aria-label="Мобильная навигация">
+            <a href="index.html" data-i18n="nav.home">Главная</a>
+            <a href="versions.html" data-i18n="nav.versions">Версии</a>
+            <a href="history.html" data-i18n="nav.history">История</a>
+            <a href="docs.html" data-i18n="nav.docs">Документация</a>
+            <a href="packages.html" aria-current="page" data-i18n="nav.packages">Пакеты</a>
+        </nav>
+        <a class="btn btn-primary mobile-nav-cta" href="versions.html" data-i18n="nav.download">Скачать</a>
+        <button class="lang-switch" type="button" aria-label="Переключить язык" data-i18n-attr="aria-label:nav.switchLang;title:nav.switchLang">
+            <span class="lang-option" data-lang="en">EN</span>
+            <span class="lang-divider">/</span>
+            <span class="lang-option active" data-lang="ru">RU</span>
+        </button>
+    </div>
+
+    ﻿<main id="main">
+        <section class="page-open">
+            <div class="container">
+                <h1 data-i18n-html="packages.h1">Регистрация пакета</h1>
+                <p class="lede" data-i18n="packages.lede">Пакеты Ely ставятся через ELP и описываются файлом module.json. Соберите манифест в форме, проверьте его и откройте заявку на регистрацию.</p>
+            </div>
+        </section>
+
+        <section class="section" id="steps" aria-labelledby="steps-title">
+            <div class="container">
+                <div class="section-head">
+                    <h2 id="steps-title" data-i18n="packages.stepsTitle">Как зарегистрировать пакет</h2>
+                </div>
+                <ol class="steps">
+                    <li>
+                        <strong data-i18n="packages.step.1.title">Создайте пакет</strong><br>
+                        <span data-i18n="packages.step.1.text">В корне модуля создайте module.json и исходники .elyc. Команда elp init создаёт манифест и структуру.</span>
+                    </li>
+                    <li>
+                        <strong data-i18n="packages.step.2.title">Проверьте манифест</strong><br>
+                        <span data-i18n="packages.step.2.text">elp verify проверяет JSON, SemVer, точки входа, пути и requirements.</span>
+                    </li>
+                    <li>
+                        <strong data-i18n="packages.step.3.title">Опубликуйте</strong><br>
+                        <span data-i18n="packages.step.3.text">elp publish валидирует пакет и готовит PR в реестр. Заявку можно открыть и через форму ниже.</span>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="section" id="register" aria-labelledby="form-title">
+            <div class="container">
+                <div class="section-head">
+                    <h2 id="form-title" data-i18n="packages.formTitle">Манифест пакета</h2>
+                    <p data-i18n="packages.formLede">Обязательные поля — имя, версия и хотя бы одна точка входа. Остальные поля описывают пакет и его зависимости.</p>
+                </div>
+
+                <form class="pkg-grid" id="packageForm" novalidate autocomplete="off">
+                    <div class="field-grid">
+                        <div class="field">
+                            <label for="pkgName" data-i18n="packages.f.name.label">Имя пакета</label>
+                            <input id="pkgName" name="name" type="text" placeholder="my-module" spellcheck="false" required>
+                            <span class="hint" data-i18n="packages.f.name.hint">Латинские буквы, цифры, _ и -; начинается с буквы или _</span>
+                            <span class="field-error" data-error-for="name"></span>
+                        </div>
+                        <div class="field">
+                            <label for="pkgVersion" data-i18n="packages.f.version.label">Версия</label>
+                            <input id="pkgVersion" name="version" type="text" placeholder="0.1.0" spellcheck="false" required>
+                            <span class="hint" data-i18n="packages.f.version.hint">SemVer, например 0.1.0 или 1.0.0-alpha</span>
+                            <span class="field-error" data-error-for="version"></span>
+                        </div>
+                        <div class="field field-wide">
+                            <label for="pkgDescription" data-i18n="packages.f.description.label">Описание</label>
+                            <textarea id="pkgDescription" name="description" placeholder="Что делает пакет"></textarea>
+                            <span class="hint" data-i18n="packages.f.description.hint">Чем пакет полезен</span>
+                            <span class="field-error" data-error-for="description"></span>
+                        </div>
+                        <div class="field">
+                            <label for="pkgLicense" data-i18n="packages.f.license.label">Лицензия</label>
+                            <input id="pkgLicense" name="license" type="text" placeholder="MIT" value="MIT" spellcheck="false">
+                            <span class="hint" data-i18n="packages.f.license.hint">SPDX-идентификатор: MIT, Apache-2.0, BSD-3-Clause</span>
+                            <span class="field-error" data-error-for="license"></span>
+                        </div>
+                        <div class="field">
+                            <label for="pkgLicenseFile" data-i18n="packages.f.licenseFile.label">Файл лицензии</label>
+                            <input id="pkgLicenseFile" name="licenseFile" type="text" placeholder="LICENSE" spellcheck="false">
+                            <span class="hint" data-i18n="packages.f.licenseFile.hint">Путь к файлу внутри пакета</span>
+                            <span class="field-error" data-error-for="licenseFile"></span>
+                        </div>
+                        <div class="field field-wide">
+                            <label for="pkgAuthors" data-i18n="packages.f.authors.label">Авторы</label>
+                            <input id="pkgAuthors" name="authors" type="text" placeholder="Ely contributors" spellcheck="false">
+                            <span class="hint" data-i18n="packages.f.authors.hint">Через запятую</span>
+                            <span class="field-error" data-error-for="authors"></span>
+                        </div>
+                        <div class="field">
+                            <label for="pkgRepo" data-i18n="packages.f.repository.label">Репозиторий</label>
+                            <input id="pkgRepo" name="repository" type="url" placeholder="https://github.com/user/repo" spellcheck="false">
+                            <span class="field-error" data-error-for="repository"></span>
+                        </div>
+                        <div class="field">
+                            <label for="pkgHomepage" data-i18n="packages.f.homepage.label">Домашняя страница</label>
+                            <input id="pkgHomepage" name="homepage" type="url" placeholder="https://example.org/my-module" spellcheck="false">
+                            <span class="field-error" data-error-for="homepage"></span>
+                        </div>
+                        <div class="field">
+                            <label for="pkgEntry" data-i18n="packages.f.entryMain.label">Точка входа для using &lt;name&gt;</label>
+                            <input id="pkgEntry" name="entryMain" type="text" placeholder="src/lib.elyc" spellcheck="false">
+                            <span class="hint" data-i18n="packages.f.entryMain.hint">Файлы через запятую, например src/lib.elyc</span>
+                            <span class="field-error" data-error-for="entryMain"></span>
+                        </div>
+                        <div class="field">
+                            <label for="pkgEntryNamed" data-i18n="packages.f.entryNamed.label">Именованные точки входа</label>
+                            <input id="pkgEntryNamed" name="entryNamed" type="text" placeholder="math:math/math.elyc" spellcheck="false">
+                            <span class="hint" data-i18n="packages.f.entryNamed.hint">Формат sub:file через запятую: math:math/math.elyc</span>
+                            <span class="field-error" data-error-for="entryNamed"></span>
+                        </div>
+                        <div class="field field-wide">
+                            <label for="pkgInclude" data-i18n="packages.f.include.label">Include-каталоги</label>
+                            <input id="pkgInclude" name="include" type="text" placeholder="include, math/include" spellcheck="false">
+                            <span class="hint" data-i18n="packages.f.include.hint">Каталоги или файлы заголовков через запятую</span>
+                            <span class="field-error" data-error-for="include"></span>
+                        </div>
+                        <div class="field field-wide">
+                            <label for="pkgDependencies" data-i18n="packages.f.requirements.label">Зависимости (requirements)</label>
+                            <input id="pkgDependencies" name="requirements" type="text" placeholder="json@^1.0.0" spellcheck="false">
+                            <span class="hint" data-i18n="packages.f.requirements.hint">Формат пакет@constraint через запятую</span>
+                            <span class="field-error" data-error-for="requirements"></span>
+                        </div>
+
+                        <details class="advanced-panel field-wide">
+                            <summary data-i18n="packages.native.summary">Нативный код (необязательно)</summary>
+                            <div class="field-grid">
+                                <div class="field">
+                                    <label for="pkgHeaders" data-i18n="packages.f.headers.label">C/C++ заголовки (headers)</label>
+                                    <input id="pkgHeaders" name="headers" type="text" placeholder="include" spellcheck="false">
+                                    <span class="hint" data-i18n="packages.f.headers.hint">Файлы или каталоги через запятую</span>
+                                    <span class="field-error" data-error-for="headers"></span>
+                                </div>
+                                <div class="field">
+                                    <label for="pkgLibraries" data-i18n="packages.f.libraries.label">Библиотеки (libraries)</label>
+                                    <input id="pkgLibraries" name="libraries" type="text" placeholder="lib/json.lib" spellcheck="false">
+                                    <span class="hint" data-i18n="packages.f.libraries.hint">Библиотеки через запятую</span>
+                                    <span class="field-error" data-error-for="libraries"></span>
+                                </div>
+                            </div>
+                        </details>
+
+                        <div class="form-actions field-wide">
+                            <button class="btn btn-primary" type="submit" data-i18n="packages.submit">Собрать и проверить</button>
+                            <button class="btn btn-outline" type="reset" data-i18n="packages.reset">Очистить</button>
+                        </div>
+                        <p class="form-status field-wide" id="formStatus" role="status" aria-live="polite"></p>
+                    </div>
+
+                    <aside class="manifest-preview" aria-labelledby="preview-title">
+                        <div class="code-surface">
+                            <div class="code-bar">
+                                <span class="code-bar-title"><strong id="preview-title" data-i18n="packages.previewTitle">module.json</strong></span>
+                                <button class="copy-btn" type="button" id="copyManifestBtn"><span data-copy-label data-i18n="packages.copy">Скопировать module.json</span></button>
+                            </div>
+                            <pre id="manifestPreview" tabindex="0"><code>{}</code></pre>
+                        </div>
+
+                        <ul class="checks">
+                            <li data-i18n="packages.check.1">JSON — объект; name и version валидны</li>
+                            <li data-i18n="packages.check.2">entry содержит хотя бы одну точку входа</li>
+                            <li data-i18n="packages.check.3">Пути не выходят за пределы пакета</li>
+                            <li data-i18n="packages.check.4">requirements — имя пакета и корректный constraint</li>
+                            <li data-i18n="packages.check.5">license — валидный SPDX-идентификатор (если указан)</li>
+                        </ul>
+
+                        <div class="form-actions">
+                            <button class="btn btn-outline btn-sm" type="button" id="downloadManifestBtn" data-i18n="packages.download">Скачать module.json</button>
+                            <button class="btn btn-outline btn-sm" type="button" id="openIssueBtn" data-i18n="packages.issue">Открыть заявку на GitHub</button>
+                        </div>
+                        <p class="note" style="margin-top:.75rem" data-i18n="packages.issueNote">Заявка откроется в трекере ELP на GitHub с текстом манифеста. Нужен аккаунт GitHub.</p>
+                    </aside>
+                </form>
+            </div>
+        </section>
+
+        <section class="section" id="faq" aria-labelledby="faq-title">
+            <div class="container">
+                <div class="section-head">
+                    <h2 id="faq-title" data-i18n="packages.faqTitle">Вопросы</h2>
+                </div>
+                <div class="faq">
+                    <details open>
+                        <summary data-i18n="packages.faq.1.q">Куда попадает пакет после публикации?</summary>
+                        <p data-i18n="packages.faq.1.a">Реестр хранит метаданные пакета в packages/&lt;name&gt;.json. Исходники лежат в репозитории пакета как git-тег или архив; elp publish создаёт PR в реестр.</p>
+                    </details>
+                    <details>
+                        <summary data-i18n="packages.faq.2.q">Как обновить версию пакета?</summary>
+                        <p data-i18n="packages.faq.2.a">Поднимите version в module.json, закоммитьте тег и снова выполните elp publish или отправьте новую заявку.</p>
+                    </details>
+                    <details>
+                        <summary data-i18n="packages.faq.3.q">Чем module.json отличается от manager.json?</summary>
+                        <p data-i18n="packages.faq.3.a">manager.json описывает сборку проекта, module.json — публикуемый пакет. Проект не обязан содержать module.json.</p>
+                    </details>
+                    <details>
+                        <summary data-i18n="packages.faq.4.q">Где взять module.json?</summary>
+                        <p data-i18n="packages.faq.4.a">elp init создаёт module.json и структуру пакета. Пример манифеста — модуль libely в runtime/libely.</p>
+                    </details>
+                    <details>
+                        <summary data-i18n="packages.faq.5.q">Что делать с нативным кодом?</summary>
+                        <p data-i18n="packages.faq.5.a">Укажите файлы в headers и libraries. Старые поля sources и nativeSources поддерживаются только на чтение.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a class="brand" href="index.html">
+                        <img src="Ely.png" alt="" width="26" height="26">
+                    </a>
+                    <p data-i18n="footer.tagline">Гибридно типизированный язык со сборщиком мусора. Компилируется в C++.</p>
+                </div>
+                <ul class="footer-links">
+                    <li><a href="https://github.com/Ely-Language/ElySpruce" target="_blank" rel="noopener" data-i18n="footer.github">GitHub</a></li>
+                    <li><a href="https://t.me/sudarfnaf/594" target="_blank" rel="noopener" data-i18n="footer.telegram">Telegram</a></li>
+                    <li><a href="https://github.com/Ely-Language/Ely-VS-Code-Extension" target="_blank" rel="noopener" data-i18n="footer.extension">VS Code расширение</a></li>
+                    <li><a href="docs.html" data-i18n="nav.docs">Документация</a></li>
+                </ul>
+            </div>
+            <div class="footer-bottom">
+                <span data-i18n="footer.copyright">© 2026 Ely-Language. Открытый исходный код.</span>
+                <span data-i18n="footer.built">Сделано на Python, C++ и упорстве.</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/site.js" defer></script>
+    <script src="assets/js/packages.js" defer></script>
+</body>
+</html>

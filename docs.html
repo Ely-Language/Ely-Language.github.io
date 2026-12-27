@@ -1,14 +1,20 @@
-<!DOCTYPE html>
-<html lang="ru">
+﻿<!DOCTYPE html>
+<html lang="ru" data-lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title id="docs-title">Ely – документация</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#09090a">
+    <title data-i18n-title="meta.docs.title">Ely — документация</title>
+    <meta name="description" content="Документация языка Ely: начало работы, установка, типы данных, массивы, динамика и статика.">
+    <link rel="icon" type="image/png" href="Ely.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/tokens.css">
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/shell.css">
     <link rel="stylesheet" href="docs.css">
+    <script>document.documentElement.classList.add('js');</script>
     <script type="importmap">
         {
             "imports": {
@@ -16,70 +22,121 @@
             }
         }
     </script>
-    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js" defer></script>
 </head>
-<body>
-    <div class="noise"></div>
-    <div class="glow-orbs">
-        <div class="orb orb-1"></div>
-        <div class="orb orb-2"></div>
-    </div>
+<body class="docs-page">
+    <a class="skip-link" href="#markdownContent">Перейти к документации</a>
 
-    <div class="container docs-container">
-        <nav class="navbar glass-nav">
-            <div class="logo">
-                <div class="logo-icon"><img src="Spruce.png" alt="E" id="icon"></div>
-            </div>
-            <div class="nav-links">
-                <button class="burger-btn" id="burgerBtn" aria-label="Меню">☰</button>
-                <a href="index.html" id="nav-features">Возможности</a>
-                <a href="index.html#performance" id="nav-performance">Производительность</a>
-                <a href="versions.html" id="nav-versions">Версии</a>
-                <a href="docs.html" id="nav-docs" style="color: var(--gold); border-bottom-color: var(--gold);">Документация</a>
-                <button class="lang-switch" id="lang-toggle" aria-label="Switch language">
-                    <span class="lang-option">EN</span>
+    <header class="masthead">
+        <div class="container masthead-inner">
+            <a class="brand" href="index.html" aria-label="Ely">
+                <img src="Ely.png" alt="" width="30" height="30">
+            </a>
+            <nav class="site-nav" aria-label="Основная навигация">
+                <a href="index.html" data-i18n="nav.home">Главная</a>
+                <a href="versions.html" data-i18n="nav.versions">Версии</a>
+                <a href="history.html" data-i18n="nav.history">История</a>
+                <a href="docs.html" aria-current="page" data-i18n="nav.docs">Документация</a>
+                <a href="packages.html" data-i18n="nav.packages">Пакеты</a>
+            </nav>
+            <div class="masthead-actions">
+                <button class="burger-btn" id="burgerBtn" type="button" aria-label="Содержание" aria-controls="docsSidebar" aria-expanded="false">☰</button>
+                <button class="lang-switch" type="button" aria-label="Переключить язык" data-i18n-attr="aria-label:nav.switchLang;title:nav.switchLang" title="Переключить язык">
+                    <span class="lang-option" data-lang="en">EN</span>
                     <span class="lang-divider">/</span>
-                    <span class="lang-option active">RU</span>
+                    <span class="lang-option active" data-lang="ru">RU</span>
+                </button>
+                <a class="btn btn-primary btn-sm masthead-cta" href="versions.html" data-i18n="nav.download">Скачать</a>
+                <button class="nav-toggle" type="button" aria-label="Меню" aria-expanded="false" aria-controls="mobileNav" data-nav-open>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
                 </button>
             </div>
-        </nav>
+        </div>
+    </header>
 
-        <div style="height: 7em;"></div>
-        
+    <div class="mobile-nav" id="mobileNav" hidden>
+        <div class="mobile-nav-top">
+            <a class="brand" href="index.html">
+                <img src="Ely.png" alt="" width="30" height="30">
+            </a>
+            <button class="mobile-nav-close" type="button" aria-label="Закрыть меню" data-i18n-attr="aria-label:nav.close" data-nav-close>✕</button>
+        </div>
+        <nav aria-label="Мобильная навигация">
+            <a href="index.html" data-i18n="nav.home">Главная</a>
+            <a href="versions.html" data-i18n="nav.versions">Версии</a>
+            <a href="history.html" data-i18n="nav.history">История</a>
+            <a href="docs.html" aria-current="page" data-i18n="nav.docs">Документация</a>
+            <a href="packages.html" data-i18n="nav.packages">Пакеты</a>
+        </nav>
+        <a class="btn btn-primary mobile-nav-cta" href="versions.html" data-i18n="nav.download">Скачать</a>
+        <button class="lang-switch" type="button" aria-label="Переключить язык" data-i18n-attr="aria-label:nav.switchLang;title:nav.switchLang">
+            <span class="lang-option" data-lang="en">EN</span>
+            <span class="lang-divider">/</span>
+            <span class="lang-option active" data-lang="ru">RU</span>
+        </button>
+    </div>
+
+    <div class="docs-container">
+        <div class="docs-topline">
+            <h1 data-i18n="docs.h1">Документация</h1>
+            <p class="docs-context" data-i18n-html="docs.context">Стандарт <strong>27.1 alpha</strong></p>
+        </div>
+
         <div class="docs-layout">
-            <aside class="docs-sidebar" id="docsSidebar">
+            <aside class="docs-sidebar" id="docsSidebar" aria-label="Содержание документации">
                 <div class="sidebar-header">
-                    <h3 id="docs-sidebar-title">Содержание</h3>
-                    <button class="close-sidebar" id="closeSidebarBtn" aria-label="Закрыть">✕</button>
+                    <h3 data-i18n="docs.sidebarTitle">Содержание</h3>
+                    <button class="close-sidebar" id="closeSidebarBtn" type="button" aria-label="Закрыть" data-i18n-attr="aria-label:docs.close">✕</button>
                 </div>
                 <nav class="docs-nav" id="docsNav"></nav>
             </aside>
 
             <main class="docs-content">
+                <p class="docs-context note" id="docsEnNotice" data-i18n="docs.enNotice" hidden>Английская документация пока неполная — показана русская версия.</p>
                 <div class="markdown-body" id="markdownContent">
-                    <div class="loading" id="docs-loading-placeholder">Загрузка документации...</div>
+                    <div class="loading" id="docs-loading-placeholder" data-i18n="docs.pageLoading">Загрузка…</div>
                 </div>
                 <div class="docs-navigation">
-                    <button class="nav-prev" id="navPrevBtn" disabled>← Предыдущая</button>
-                    <button class="nav-next" id="navNextBtn">Следующая →</button>
+                    <button class="nav-prev" id="navPrevBtn" type="button" disabled>
+                        <span data-i18n="docs.navPrev">← Предыдущая</span>
+                    </button>
+                    <button class="nav-next" id="navNextBtn" type="button">
+                        <span data-i18n="docs.navNext">Следующая →</span>
+                    </button>
                 </div>
             </main>
-        </div>
 
-        <footer class="footer">
-            <div class="container">
-                <div class="footer-copyright" id="footer-copyright">© 2026 Ely-Language. Открытый исходный код.</div>
-                <div class="footer-links">
-                    <a href="https://github.com/Ely-Language/ElySpruce" id="footer-github">GitHub</a>
-                    <a href="https://t.me/sudarfnaf/594" id="footer-telegram">Telegram</a>
-                    <a href="https://github.com/Ely-Language/Ely-VS-Code-Extension/releases/download/26.5/ely-language-0.0.1.vsix" id="footer-extension">Расширение</a>
-                </div>
-            </div>
-        </footer>
+            <aside class="docs-toc" id="docsToc" aria-label="На этой странице"></aside>
+        </div>
     </div>
 
-    <script src="script.js"></script>
-    <script src="loca.js"></script>
-    <script type="module" src="docs.js"></script>
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a class="brand" href="index.html">
+                        <img src="Ely.png" alt="" width="26" height="26">
+                    </a>
+                    <p data-i18n="footer.tagline">Гибридно типизированный язык со сборщиком мусора. Компилируется в C++.</p>
+                </div>
+                <ul class="footer-links">
+                    <li><a href="https://github.com/Ely-Language/ElySpruce" target="_blank" rel="noopener" data-i18n="footer.github">GitHub</a></li>
+                    <li><a href="https://t.me/sudarfnaf/594" target="_blank" rel="noopener" data-i18n="footer.telegram">Telegram</a></li>
+                    <li><a href="https://github.com/Ely-Language/Ely-VS-Code-Extension" target="_blank" rel="noopener" data-i18n="footer.extension">VS Code расширение</a></li>
+                </ul>
+            </div>
+            <div class="footer-bottom">
+                <span data-i18n="footer.copyright">© 2026 Ely-Language. Открытый исходный код.</span>
+                <span data-i18n="footer.built">Сделано на Python, C++ и упорстве.</span>
+            </div>
+        </div>
+    </footer>
+
+    <div class="docs-backdrop" id="docsBackdrop"></div>
+
+    <script src="assets/js/site.js" defer></script>
+    <script src="assets/js/docs-polish.js" defer></script>
+    <script src="assets/js/docs-shell.js" defer></script>
+    <script type="module" src="assets/js/docs.js"></script>
 </body>
 </html>

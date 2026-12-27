@@ -1,0 +1,441 @@
+﻿/* ==========================================================================
+   Ely — versions, history, packages pages
+   ========================================================================== */
+
+/* Page opener ---------------------------------------------------------------- */
+.page-open {
+    position: relative;
+    padding-top: clamp(7rem, 14vh, 9.5rem);
+    padding-bottom: clamp(2.25rem, 5vw, 3.5rem);
+    background:
+        radial-gradient(80% 120% at 85% 0%, rgba(255, 190, 11, 0.09), transparent 60%),
+        var(--ink-900);
+    border-bottom: 1px solid var(--line);
+    overflow: hidden;
+}
+
+.page-open h1 {
+    font-size: clamp(2.75rem, 6.5vw, 5rem);
+    letter-spacing: -0.045em;
+    line-height: 0.98;
+    max-width: 16ch;
+    margin-bottom: 1rem;
+}
+
+.page-open h1 em { font-style: normal; color: var(--signal); }
+
+.page-open .lede {
+    color: var(--paper-dim);
+    max-width: 58ch;
+    font-size: var(--text-body);
+}
+
+.page-open-meta {
+    margin-top: 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 2rem;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    color: var(--muted);
+}
+
+.page-open-meta strong { color: var(--paper-dim); font-weight: 600; }
+
+/* Standard block --------------------------------------------------------------- */
+.standard {
+    padding-block: clamp(2.5rem, 6vw, 4.5rem);
+    border-bottom: 1px solid var(--line);
+}
+
+.standard-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem 2rem;
+    margin-bottom: 1.75rem;
+}
+
+.standard-head h2 {
+    font-size: clamp(1.8rem, 3.4vw, 2.6rem);
+    letter-spacing: -0.04em;
+}
+
+.standard-meta {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    color: var(--muted);
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.standard-meta .channel {
+    color: var(--signal);
+    font-weight: 600;
+}
+.standard-meta .channel.stable { color: var(--ok); }
+.standard-meta .channel.previous { color: var(--muted); }
+.standard-meta .channel.milestone { color: var(--cool); }
+
+.standard-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: clamp(1.5rem, 4vw, 3.5rem);
+    align-items: start;
+}
+
+.changelog { list-style: none; display: grid; gap: 0.6rem; margin: 1rem 0 1.5rem; }
+.changelog li {
+    position: relative;
+    padding-left: 1.35rem;
+    color: var(--paper-dim);
+}
+.changelog li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.68em;
+    width: 8px;
+    height: 1px;
+    background: var(--signal);
+}
+
+.standard h3 {
+    font-size: 1rem;
+    font-family: var(--font-mono);
+    font-weight: 600;
+    letter-spacing: 0;
+    color: var(--signal);
+    margin-bottom: 0.25rem;
+}
+
+.standard h3.plain { color: var(--paper-dim); }
+
+.builds { list-style: none; border-top: 1px solid var(--line); }
+.builds li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    padding-block: 0.95rem;
+    border-bottom: 1px solid var(--line-soft);
+}
+.builds .b-name { font-family: var(--font-mono); font-weight: 600; font-size: 0.92rem; color: var(--paper); }
+.builds .b-date { font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted); margin-left: 0.6rem; }
+
+.build-link {
+    color: var(--paper-dim);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 0.1rem;
+    transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+.build-link:hover { color: var(--signal); border-color: var(--signal); }
+
+.scheme-note {
+    margin-top: 1.25rem;
+    color: var(--muted-2);
+    font-size: var(--text-sm);
+    max-width: 56ch;
+}
+
+/* Downloads strip (versions) ---------------------------------------------------- */
+.downloads {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.download-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.1rem 1.25rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    background: var(--ink-900);
+    text-decoration: none;
+    color: var(--paper);
+    transition: border-color var(--dur) var(--ease), background-color var(--dur) var(--ease);
+}
+.download-card:hover { border-color: var(--signal-line); background: var(--ink-850); }
+.download-card strong { display: block; font-size: 0.98rem; }
+.download-card span { color: var(--muted); font-size: var(--text-sm); }
+.download-card .arrow { color: var(--signal); font-size: 1.2rem; }
+
+/* History timeline ----------------------------------------------------------------- */
+.history {
+    position: relative;
+    padding-block: clamp(2.5rem, 5vw, 4rem) 1rem;
+}
+
+.history-track {
+    position: relative;
+    padding-left: 2.25rem;
+    list-style: none;
+}
+.history-track::before {
+    content: "";
+    position: absolute;
+    left: 7px;
+    top: 0.4rem;
+    bottom: 2rem;
+    width: 1px;
+    background: linear-gradient(180deg, var(--signal) 0%, var(--line) 30%, var(--line) 100%);
+}
+
+.milestone {
+    position: relative;
+    padding-bottom: clamp(2rem, 5vw, 3.5rem);
+}
+
+.milestone::before {
+    content: "";
+    position: absolute;
+    left: calc(-2.25rem + 2px);
+    top: 0.45rem;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--ink-950);
+    border: 2px solid var(--line);
+}
+.milestone.is-current::before {
+    background: var(--signal);
+    border-color: var(--signal);
+    box-shadow: 0 0 0 4px var(--signal-soft);
+}
+
+.milestone-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.35rem 0.9rem;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-bottom: 0.4rem;
+}
+.milestone-meta .std { color: var(--signal); font-weight: 600; }
+.milestone-meta .status-alpha { color: var(--cool); }
+.milestone-meta .status-stable { color: var(--ok); }
+.milestone-meta .status-previous { color: var(--muted); }
+.milestone-meta .status-milestone { color: var(--paper-dim); }
+.milestone-meta .status-cancelled { color: var(--danger); }
+
+.milestone h2 {
+    font-size: clamp(1.35rem, 2.4vw, 1.9rem);
+    letter-spacing: -0.03em;
+    margin-bottom: 0.65rem;
+}
+
+.milestone p { color: var(--paper-dim); max-width: 62ch; }
+
+.milestone-list { margin-top: 0.85rem; }
+
+.milestone-links {
+    margin-top: 0.9rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+}
+.milestone-links a {
+    color: var(--paper-dim);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 0.1rem;
+}
+.milestone-links a:hover { color: var(--signal); border-color: var(--signal); }
+
+.history-history-note {
+    margin-top: 1rem;
+    color: var(--muted-2);
+    font-size: var(--text-sm);
+    max-width: 60ch;
+}
+
+/* Packages registration page -------------------------------------------------------- */
+.pkg-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: clamp(1.5rem, 4vw, 3.5rem);
+    align-items: start;
+}
+
+.steps {
+    list-style: none;
+    counter-reset: step;
+    display: grid;
+    gap: 1.1rem;
+    margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+.steps li {
+    counter-increment: step;
+    position: relative;
+    padding-left: 2.75rem;
+    color: var(--paper-dim);
+}
+.steps li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: -0.05rem;
+    width: 1.85rem;
+    height: 1.85rem;
+    display: grid;
+    place-items: center;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--signal);
+    border: 1px solid var(--signal-line);
+    border-radius: 50%;
+}
+.steps strong { color: var(--paper); }
+
+.field-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.1rem 1.25rem;
+}
+
+.field { display: grid; gap: 0.4rem; }
+.field-wide { grid-column: 1 / -1; }
+
+.field label {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--paper-dim);
+}
+.field .hint { color: var(--muted-2); font-size: 0.78rem; }
+
+.field input, .field select, .field textarea {
+    width: 100%;
+    background: var(--ink-900);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    padding: 0.65rem 0.8rem;
+    font-size: var(--text-sm);
+    color: var(--paper);
+    transition: border-color var(--dur) var(--ease);
+}
+.field textarea { min-height: 5.5rem; resize: vertical; }
+.field input:focus, .field select:focus, .field textarea:focus {
+    outline: none;
+    border-color: var(--signal);
+}
+.field input[aria-invalid="true"], .field textarea[aria-invalid="true"] {
+    border-color: var(--danger);
+}
+.field-error { color: var(--danger); font-size: 0.78rem; min-height: 1em; }
+
+.form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+}
+
+.manifest-preview {
+    position: sticky;
+    top: 6.5rem;
+}
+.manifest-preview .code-surface pre { max-height: 26rem; font-size: 0.8rem; }
+
+.checks { list-style: none; display: grid; gap: 0.55rem; margin-top: 1.5rem; }
+.checks li {
+    position: relative;
+    padding-left: 1.35rem;
+    color: var(--paper-dim);
+    font-size: var(--text-sm);
+}
+.checks li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.6em;
+    width: 0.65rem;
+    height: 0.35rem;
+    border-left: 2px solid var(--ok);
+    border-bottom: 2px solid var(--ok);
+    rotate: -45deg;
+}
+
+.issue-preview {
+    margin-top: 1.1rem;
+    padding: 1rem 1.1rem;
+    border: 1px dashed var(--line);
+    border-radius: var(--radius-md);
+    background: var(--ink-900);
+    font-size: var(--text-sm);
+    color: var(--paper-dim);
+}
+.issue-preview strong { color: var(--paper); display: block; margin-bottom: 0.25rem; }
+.issue-preview .mono { color: var(--signal); }
+
+.form-status {
+    margin-top: 1rem;
+    font-size: var(--text-sm);
+    color: var(--muted);
+}
+.form-status a { color: var(--signal); }
+
+/* FAQ ---------------------------------------------------------------------------- */
+.faq { display: grid; gap: 0; border-top: 1px solid var(--line); margin-top: 2rem; }
+.faq details { border-bottom: 1px solid var(--line); padding-block: 1rem; }
+.faq summary {
+    cursor: pointer;
+    list-style: none;
+    font-weight: 700;
+    font-size: 1.05rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    color: var(--paper);
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; color: var(--signal); font-family: var(--font-mono); font-size: 1.2rem; }
+.faq details[open] summary::after { content: "–"; }
+.faq details p { margin-top: 0.75rem; color: var(--paper-dim); max-width: 68ch; }
+
+/* 404 ------------------------------------------------------------------------------ */
+.notfound {
+    min-height: 100svh;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    padding: 7rem var(--gutter) 3rem;
+}
+.notfound .code-404 {
+    font-family: var(--font-mono);
+    font-size: clamp(5rem, 18vw, 12rem);
+    font-weight: 700;
+    color: var(--signal);
+    line-height: 0.9;
+    letter-spacing: -0.05em;
+}
+.notfound h1 { font-size: clamp(1.5rem, 3vw, 2.25rem); margin-block: 0.75rem 0.75rem; }
+.notfound p { color: var(--paper-dim); max-width: 46ch; margin: 0 auto 1.5rem; }
+
+/* Responsive ------------------------------------------------------------------------ */
+@media (max-width: 900px) {
+    .standard-grid, .pkg-grid, .downloads { grid-template-columns: minmax(0, 1fr); }
+    .manifest-preview { position: static; }
+}
+
+@media (max-width: 600px) {
+    .field-grid { grid-template-columns: minmax(0, 1fr); }
+    .history-track { padding-left: 1.6rem; }
+    .milestone::before { left: calc(-1.6rem + 2px); }
+    .history-track::before { left: 7px; }
+}

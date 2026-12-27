@@ -1,4 +1,5 @@
 // docs.js – загрузка документации и применение Shiki
+// Mechanics are unchanged from the original; only paths adapted to assets/js.
 import { initShiki, highlightCodeBlocks } from './docs-highlight.js';
 
 (function() {
@@ -16,7 +17,6 @@ import { initShiki, highlightCodeBlocks } from './docs-highlight.js';
     const navPrevBtn = document.getElementById('navPrevBtn');
     const navNextBtn = document.getElementById('navNextBtn');
     const sidebar = document.getElementById('docsSidebar');
-    const burgerBtn = document.getElementById('burgerBtn');
     const closeSidebarBtn = document.getElementById('closeSidebarBtn');
 
     const docsPaths = {
@@ -207,10 +207,9 @@ import { initShiki, highlightCodeBlocks } from './docs-highlight.js';
     }
 
     function setupBurgerMenu() {
-        if (burgerBtn) burgerBtn.addEventListener('click', () => { sidebar.classList.add('open'); sidebarOpen = true; });
         if (closeSidebarBtn) closeSidebarBtn.addEventListener('click', closeSidebar);
         document.addEventListener('click', (e) => {
-            if (window.innerWidth <= 900 && sidebarOpen && !sidebar.contains(e.target) && e.target !== burgerBtn) closeSidebar();
+            if (window.innerWidth <= 900 && sidebarOpen && !sidebar.contains(e.target)) closeSidebar();
         });
     }
 
@@ -222,7 +221,13 @@ import { initShiki, highlightCodeBlocks } from './docs-highlight.js';
     window.addEventListener('languageChanged', () => window.location.reload());
     window.addEventListener('DOMContentLoaded', async () => {
         setupBurgerMenu();
-        await initShiki();
+        // Highlighting is an enhancement: if the Shiki CDN is unreachable the
+        // documentation must still load (plains blocks, no color).
+        try {
+            await initShiki();
+        } catch (error) {
+            console.warn('[docs] Shiki unavailable, continuing without highlighting:', error);
+        }
         await initDocs();
         setupNavButtons();
     });

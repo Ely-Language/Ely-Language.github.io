@@ -1,0 +1,123 @@
+﻿<!DOCTYPE html>
+<html lang="ru" data-lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#09090a">
+    <title data-i18n-title="meta.history.title">Ely — история языка</title>
+    <meta name="description" content="История языка Ely: от зарождения до альфа-ветки 27.1. Стандарты и билды сверху вниз, от нового к прошлому.">
+    <link rel="icon" type="image/png" href="Ely.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/tokens.css">
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/shell.css">
+    <link rel="stylesheet" href="assets/css/pages.css">
+    <script>document.documentElement.classList.add('js');</script>
+</head>
+<body class="history-page">
+    <a class="skip-link" href="#main">Перейти к содержанию</a>
+
+    <header class="masthead">
+        <div class="container masthead-inner">
+            <a class="brand" href="index.html" aria-label="Ely">
+                <img src="Ely.png" alt="" width="30" height="30">
+            </a>
+            <nav class="site-nav" aria-label="Основная навигация">
+                <a href="index.html" data-i18n="nav.home">Главная</a>
+                <a href="versions.html" data-i18n="nav.versions">Версии</a>
+                <a href="history.html" aria-current="page" data-i18n="nav.history">История</a>
+                <a href="docs.html" data-i18n="nav.docs">Документация</a>
+                <a href="packages.html" data-i18n="nav.packages">Пакеты</a>
+            </nav>
+            <div class="masthead-actions">
+                <button class="lang-switch" type="button" aria-label="Переключить язык" data-i18n-attr="aria-label:nav.switchLang;title:nav.switchLang" title="Переключить язык">
+                    <span class="lang-option" data-lang="en">EN</span>
+                    <span class="lang-divider">/</span>
+                    <span class="lang-option active" data-lang="ru">RU</span>
+                </button>
+                <a class="btn btn-primary btn-sm masthead-cta" href="versions.html" data-i18n="nav.download">Скачать</a>
+                <button class="nav-toggle" type="button" aria-label="Меню" aria-expanded="false" aria-controls="mobileNav" data-nav-open>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="mobile-nav" id="mobileNav" hidden>
+        <div class="mobile-nav-top">
+            <a class="brand" href="index.html">
+                <img src="Ely.png" alt="" width="30" height="30">
+            </a>
+            <button class="mobile-nav-close" type="button" aria-label="Закрыть меню" data-i18n-attr="aria-label:nav.close" data-nav-close>✕</button>
+        </div>
+        <nav aria-label="Мобильная навигация">
+            <a href="index.html" data-i18n="nav.home">Главная</a>
+            <a href="versions.html" data-i18n="nav.versions">Версии</a>
+            <a href="history.html" aria-current="page" data-i18n="nav.history">История</a>
+            <a href="docs.html" data-i18n="nav.docs">Документация</a>
+            <a href="packages.html" data-i18n="nav.packages">Пакеты</a>
+        </nav>
+        <a class="btn btn-primary mobile-nav-cta" href="versions.html" data-i18n="nav.download">Скачать</a>
+        <button class="lang-switch" type="button" aria-label="Переключить язык" data-i18n-attr="aria-label:nav.switchLang;title:nav.switchLang">
+            <span class="lang-option" data-lang="en">EN</span>
+            <span class="lang-divider">/</span>
+            <span class="lang-option active" data-lang="ru">RU</span>
+        </button>
+    </div>
+
+    <main id="main">
+        <section class="page-open">
+            <div class="container">
+                <h1 data-i18n-html="history.h1">История языка</h1>
+                <p class="lede" data-i18n="history.lede">Сверху — то, что происходит сейчас. Ниже — прошлое: стандарты, релизы и дни, с которых всё началось.</p>
+            </div>
+        </section>
+
+        <section class="section history" aria-label="Хронология">
+            <div class="container">
+                <ol class="history-track" id="historyTrack">
+                    <li class="milestone is-current">
+                        <div class="milestone-meta">
+                            <span class="std">//27.1</span>
+                            <span data-i18n="history.m.27.1-alpha.era">Сейчас</span>
+                            <span data-i18n="history.m.27.1-alpha.date">Декабрь 2026</span>
+                        </div>
+                        <h2 data-i18n="history.m.27.1-alpha.title">Альфа-ветка 27.1</h2>
+                        <p data-i18n="history.m.27.1-alpha.text">Разработка следующего стандарта. Публичных билдов нет до выхода в открытую бету.</p>
+                    </li>
+                </ol>
+                <p class="history-history-note note" id="historyNote" data-i18n="history.note">Даты и изменения собраны по релизам ElySpruce, посту автора и введению в документацию.</p>
+                <noscript><p class="note">История загружается скриптом. Смотрите релизы на GitHub.</p></noscript>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a class="brand" href="index.html">
+                        <img src="Ely.png" alt="" width="26" height="26">
+                    </a>
+                    <p data-i18n="footer.tagline">Гибридно типизированный язык со сборщиком мусора. Компилируется в C++.</p>
+                </div>
+                <ul class="footer-links">
+                    <li><a href="https://github.com/Ely-Language/ElySpruce" target="_blank" rel="noopener" data-i18n="footer.github">GitHub</a></li>
+                    <li><a href="https://t.me/sudarfnaf/594" target="_blank" rel="noopener" data-i18n="footer.telegram">Telegram</a></li>
+                    <li><a href="https://github.com/Ely-Language/Ely-VS-Code-Extension" target="_blank" rel="noopener" data-i18n="footer.extension">VS Code расширение</a></li>
+                    <li><a href="docs.html" data-i18n="nav.docs">Документация</a></li>
+                </ul>
+            </div>
+            <div class="footer-bottom">
+                <span data-i18n="footer.copyright">© 2026 Ely-Language. Открытый исходный код.</span>
+                <span data-i18n="footer.built">Сделано на Python, C++ и упорстве.</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/site.js" defer></script>
+    <script src="assets/js/releases.js" defer></script>
+</body>
+</html>
